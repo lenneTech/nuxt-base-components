@@ -5,7 +5,7 @@ const props = withDefaults(
   }>(),
   {
     active: false,
-  }
+  },
 );
 const toggleActive = ref(false);
 
@@ -14,7 +14,7 @@ watch(
   () => {
     toggleActive.value = props.active;
   },
-  { immediate: true }
+  { immediate: true },
 );
 </script>
 

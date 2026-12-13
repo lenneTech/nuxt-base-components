@@ -8,22 +8,22 @@ defineOptions({
 });
 
 const props = withDefaults(
-    defineProps<{
-      height?: string;
-      label?: string;
-      modelValue?: string;
-      name: string;
-      placeholder?: string;
-      readOnly?: boolean;
-      standalone?: boolean;
-      toolbar?: string;
-    }>(),
-    {
-      height: '500px',
-      readOnly: false,
-      standalone: false,
-      toolbar: 'essential',
-    },
+  defineProps<{
+    height?: string;
+    label?: string;
+    modelValue?: string;
+    name: string;
+    placeholder?: string;
+    readOnly?: boolean;
+    standalone?: boolean;
+    toolbar?: string;
+  }>(),
+  {
+    height: '500px',
+    readOnly: false,
+    standalone: false,
+    toolbar: 'essential',
+  },
 );
 
 const { errors, handleBlur, meta, setTouched, setValue, value } = useField(() => props.name, undefined, {
@@ -31,21 +31,21 @@ const { errors, handleBlur, meta, setTouched, setValue, value } = useField(() =>
   initialValue: props.standalone ? props.modelValue : undefined,
   syncVModel: props.standalone,
 });
-const editor = ref<any>(null);
+const editor = ref<{ getContents: () => unknown; setContents: (content: unknown) => void } | null>(null);
 
 watch(
-    () => value.value,
-    () => {
-      const content = editor.value?.getContents();
+  () => value.value,
+  () => {
+    const content = editor.value?.getContents();
 
-      if (content !== value.value) {
-        editor.value?.setContents(value.value);
-        setTouched(false);
-      }
-    },
+    if (content !== value.value) {
+      editor.value?.setContents(value.value);
+      setTouched(false);
+    }
+  },
 );
 
-function handleInput(content: any) {
+function handleInput(content: string) {
   setValue(content, meta.validated);
 }
 
@@ -55,29 +55,23 @@ const attributes = useAttrs() as { class: string };
 <template>
   <div class="mt-4">
     <div class="flex justify-between">
-      <label
-          v-if="label"
-          :for="name"
-          class="block text-base font-medium leading-6 text-foreground"
-          :class="attributes.class"
-      >{{ label }}{{ meta.required ? '*' : '' }}</label
-      >
+      <label v-if="label" :for="name" class="block text-base font-medium leading-6 text-foreground" :class="attributes.class">{{ label }}{{ meta.required ? '*' : '' }}</label>
       <slot name="suffix"></slot>
     </div>
     <div class="relative mt-2 pb-3 text-left">
       <ClientOnly>
         <div :class="{ 'ring-1 !ring-error !text-error': meta.validated && errors?.length }">
           <QuillEditor
-              ref="editor"
-              :content="value"
-              :toolbar="toolbar"
-              content-type="html"
-              :placeholder="placeholder"
-              :read-only="readOnly"
-              theme="snow"
-              @blur="handleBlur"
-              @focus="setTouched(true)"
-              @update:content="handleInput"
+            ref="editor"
+            :content="value"
+            :toolbar="toolbar"
+            content-type="html"
+            :placeholder="placeholder"
+            :read-only="readOnly"
+            theme="snow"
+            @blur="handleBlur"
+            @focus="setTouched(true)"
+            @update:content="handleInput"
           />
         </div>
       </ClientOnly>

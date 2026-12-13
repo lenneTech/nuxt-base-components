@@ -19,7 +19,7 @@ const { meta, setValue, value } = useField(() => props.name);
 watch(
   () => data,
   (newVal) => {
-    if (newVal.value != '' && newVal.value.length === props.fields && !newVal.value.includes('')) {
+    if (newVal.value.length > 0 && newVal.value.length === props.fields && !newVal.value.includes('')) {
       setValue(newVal.value.join(''));
     } else {
       setValue(null);
@@ -35,7 +35,7 @@ watch(
 const handleOtpInput = (e) => {
   if (e.data && e.target.nextElementSibling) {
     e.target.nextElementSibling.focus();
-  } else if (e.data == null && e.target.previousElementSibling) {
+  } else if ((e.data === null || e.data === undefined) && e.target.previousElementSibling) {
     e.target.previousElementSibling.focus();
   }
 };

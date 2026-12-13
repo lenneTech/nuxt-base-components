@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import {useField} from 'vee-validate';
-import {type Color, useTheme} from "~/composables/use-theme";
+import { useField } from 'vee-validate';
+import { type Color, useTheme } from '~/composables/use-theme';
 
 const props = defineProps<{
   name: string;
@@ -16,22 +16,22 @@ const palette = ref<Color>({});
 const { setValue, value } = useField(() => props.name, undefined, {});
 
 if (!value.value) {
-  value.value = '#000000'
+  value.value = '#000000';
 }
 
 watch(
-    () => value.value,
-    (newValue) => {
-      if (newValue) {
-        palette.value = generateColorPalette(newValue);
-        iconColor.value = setBlack(newValue) ? 'black' : 'white';
-      }
-    },
-    { immediate: true },
+  () => value.value,
+  (newValue) => {
+    if (newValue) {
+      palette.value = generateColorPalette(newValue);
+      iconColor.value = setBlack(newValue) ? 'black' : 'white';
+    }
+  },
+  { immediate: true },
 );
 
-function onChangePalette(event: any) {
-  setValue(event.target.value);
+function onChangePalette(event: Event) {
+  setValue((event.target as HTMLInputElement).value);
 }
 </script>
 
@@ -42,17 +42,19 @@ function onChangePalette(event: any) {
       <div class="flex gap-3">
         <div class="relative w-fit">
           <input
-              id="customColor"
-              ref="input"
-              :value="value"
-              class="size-20 cursor-pointer bg-transparent"
-              name="settings.customColor"
-              type="color"
-              @input="onChangePalette($event)"
+            id="customColor"
+            ref="input"
+            :value="value"
+            class="size-20 cursor-pointer bg-transparent"
+            name="settings.customColor"
+            type="color"
+            @input="onChangePalette($event)"
           />
-          <span :style="{color: iconColor}"
-                class="i-bi-brush text-xl absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 cursor-pointer"
-                @click="input?.click()"></span>
+          <span
+            :style="{ color: iconColor }"
+            class="i-bi-brush text-xl absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 cursor-pointer"
+            @click="input?.click()"
+          ></span>
         </div>
         <div class="mt-0.5">
           <p>{{ Object.keys(palette).find((key) => palette[key] === value) }}</p>

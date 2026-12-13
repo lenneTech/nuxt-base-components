@@ -1,9 +1,19 @@
-const contextMenuState = <T>() => useState<any | null>(() => null);
+export interface ContextMenuItem {
+  click: () => void;
+  label: string;
+}
 
-export function useContextMenu<T = object>() {
-  const menu = contextMenuState<T>();
+export interface ContextMenu {
+  items: ContextMenuItem[];
+  show: boolean;
+}
 
-  const open = (config: { items: any[] }) => {
+const contextMenuState = () => useState<ContextMenu | null>(() => null);
+
+export function useContextMenu() {
+  const menu = contextMenuState();
+
+  const open = (config: { items: ContextMenuItem[] }) => {
     menu.value = Object.assign(config, { show: true });
   };
 

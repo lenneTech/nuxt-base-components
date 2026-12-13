@@ -1,5 +1,7 @@
+import type { Component } from 'vue';
+
 interface Modal<T> {
-  component: any;
+  component: Component;
   data?: T;
   size?: 'sm' | 'md' | 'lg' | 'auto';
   closable?: boolean;
@@ -7,7 +9,7 @@ interface Modal<T> {
 }
 
 export interface ModalContext<T = object> {
-  component: any;
+  component: Component;
   data?: T;
   show: boolean;
   showInner: boolean;

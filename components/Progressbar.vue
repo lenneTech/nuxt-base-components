@@ -9,7 +9,7 @@ const props = withDefaults(
   {
     duration: 400,
     color: 'primary',
-  }
+  },
 );
 
 type RecordFromUnion<T extends string> = {

@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import {tv} from 'tailwind-variants';
+import { tv } from 'tailwind-variants';
+import type { HTMLAttributes } from 'vue';
 
 const props = defineProps<{
-  class?: any;
+  class?: HTMLAttributes['class'];
 }>();
 
 const styles = tv({
@@ -12,6 +13,6 @@ const styles = tv({
 
 <template>
   <thead :class="styles({ class: props.class })">
-  <slot></slot>
+    <slot></slot>
   </thead>
 </template>

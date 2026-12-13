@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const props = defineProps<{
-  actionPayload: any;
-  items: { action: () => any; icon: string; label: string }[];
+  actionPayload: unknown;
+  items: { action: (actionPayload: unknown) => unknown; icon: string; label: string }[];
   showActions: boolean;
   showNavigation: boolean;
 }>();
 
 const emit = defineEmits<{
-  navigate: (actionPayload: any) => void;
+  navigate: [actionPayload: unknown];
 }>();
 </script>
 

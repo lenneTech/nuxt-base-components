@@ -1,15 +1,15 @@
 <script lang="ts" setup>
 const props = withDefaults(
-    defineProps<{
-      isSubmitting: boolean;
-      meta: any;
-      resetText: string;
-      submitText: string;
-    }>(),
-    {
-      resetText: 'Zurücksetzen',
-      submitText: 'Speichern',
-    },
+  defineProps<{
+    isSubmitting: boolean;
+    meta: { dirty: boolean };
+    resetText: string;
+    submitText: string;
+  }>(),
+  {
+    resetText: 'Zurücksetzen',
+    submitText: 'Speichern',
+  },
 );
 
 const emit = defineEmits<{
@@ -23,12 +23,7 @@ const emit = defineEmits<{
       <Button v-show="meta.dirty" appearance="outline" @click="emit('reset')">{{ props.resetText }}</Button>
     </TransitionFade>
     <TransitionFade>
-      <FormSubmit
-          v-show="meta.dirty"
-          :is-submitting="isSubmitting"
-          :label="props.submitText"
-          class="flex items-center justify-center"
-      />
+      <FormSubmit v-show="meta.dirty" :is-submitting="isSubmitting" :label="props.submitText" class="flex items-center justify-center" />
     </TransitionFade>
   </div>
 </template>

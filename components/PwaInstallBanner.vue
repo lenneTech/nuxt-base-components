@@ -48,7 +48,7 @@ const props = withDefaults(
 
     iosTitleColorDark: 'rgba(255, 255, 255, 1)',
     title: 'Zum Startbildschirm hinzufügen',
-  }
+  },
 );
 
 const cssVariables = [
@@ -110,7 +110,7 @@ watch(
       // Deactivate scrolling of background
       document.body.style.overflowY = '';
     }
-  }
+  },
 );
 
 interface BeforeInstallPromptEvent {

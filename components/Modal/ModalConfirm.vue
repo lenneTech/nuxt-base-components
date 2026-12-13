@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type {ModalContext} from '~/composables/use-modal';
+import type { ModalContext } from '~/composables/use-modal';
 
 const props = defineProps<{
   context: ModalContext<{
@@ -10,17 +10,11 @@ const props = defineProps<{
     title: string;
   }>;
 }>();
-const {close} = useModal();
+const { close } = useModal();
 </script>
 
 <template>
-  <Modal
-      :show="context.show"
-      :show-inner="context.showInner"
-      :size="context.size"
-      class="p-10 relative"
-      @cancel="context.closable ? close() : null"
-  >
+  <Modal :show="context.show" :show-inner="context.showInner" :size="context.size" class="p-10 relative" @cancel="context.closable ? close() : null">
     <div class="flex items-center justify-center mb-2">
       <div class="font-semibold text-xl text-foreground">
         {{ context?.data?.title }}

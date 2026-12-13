@@ -40,14 +40,14 @@ const accentColor: Record<typeof props.type, string> = {
 
 <template>
   <div
-      :style="`--accent-color: ${accentColor[props.type]}`"
-      class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-lg bg-background shadow-lg ring-1 ring-black ring-opacity-5 z-[99999px]"
+    :style="`--accent-color: ${accentColor[props.type]}`"
+    class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-lg bg-background shadow-lg ring-1 ring-black ring-opacity-5 z-[99999px]"
   >
     <div
-        :style="{
+      :style="{
         width: `${process}%`,
       }"
-        class="bg-[--accent-color] h-[5px] duration-100 transition-[width] w-[width] absolute bottom-0"
+      class="bg-[--accent-color] h-[5px] duration-100 transition-[width] w-[width] absolute bottom-0"
     ></div>
     <div class="p-4">
       <div class="flex items-start">
@@ -64,14 +64,14 @@ const accentColor: Record<typeof props.type, string> = {
         </div>
         <div class="ml-4 flex flex-shrink-0">
           <button
-              class="inline-flex rounded-md bg-background text-foreground hover:text-primary focus:outline-none focus:ring-1 focus:ring-primary-500"
-              type="button"
-              @click="emit('close')"
+            class="inline-flex rounded-md bg-background text-foreground hover:text-primary focus:outline-none focus:ring-1 focus:ring-primary-500"
+            type="button"
+            @click="emit('close')"
           >
             <span class="sr-only">Close</span>
             <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
               <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
+                d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
               />
             </svg>
           </button>

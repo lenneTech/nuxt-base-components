@@ -17,7 +17,7 @@ watch(
   () => isLeft.value,
   () => {
     close();
-  }
+  },
 );
 
 watch(
@@ -27,7 +27,7 @@ watch(
       left.value = unref(x.value);
       top.value = unref(y.value);
     }
-  }
+  },
 );
 </script>
 
@@ -44,7 +44,7 @@ watch(
         >
           <button
             v-for="item of activeMenu?.items"
-            :key="item"
+            :key="item.label"
             type="button"
             class="w-full text-left text-foreground px-4 py-2 text-sm hover:bg-hover hover:text-foreground flex justify-between items-center"
             @click="

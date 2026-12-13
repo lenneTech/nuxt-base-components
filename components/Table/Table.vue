@@ -1,44 +1,37 @@
 <script generic="T" lang="ts" setup>
-import type {ColumnDef, SortingState, Table} from '@tanstack/vue-table';
-import {
-  FlexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  type RowSelectionState,
-  useVueTable,
-} from '@tanstack/vue-table';
-import {tv} from 'tailwind-variants';
+import type { ColumnDef, SortingState, Table } from '@tanstack/vue-table';
+import { FlexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, type RowSelectionState, useVueTable } from '@tanstack/vue-table';
+import { tv } from 'tailwind-variants';
+import type { HTMLAttributes } from 'vue';
 
 import FormCheck from '~/components/Form/FormCheckbox.vue';
 import FormToggle from '~/components/Form/FormToggle.vue';
 
-defineOptions({inheritAttrs: false});
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
-    defineProps<{
-      ascIcon?: string;
-      class?: any;
-      columns?: ColumnDef<T>[];
-      data?: T[];
-      descIcon?: string;
-      search?: string;
-      showSearch?: boolean;
-      showSelect?: boolean;
-      showToggle?: boolean;
-      sorting?: SortingState;
-      tableClass?: any;
-      unsortedIcon?: string;
-    }>(),
-    {
-      ascIcon: 'i-bi-chevron-up',
-      columns: () => [],
-      data: () => [],
-      descIcon: 'i-bi-chevron-down',
-      sorting: () => [],
-      unsortedIcon: 'i-bi-chevron-expand',
-    },
+  defineProps<{
+    ascIcon?: string;
+    class?: HTMLAttributes['class'];
+    columns?: ColumnDef<T>[];
+    data?: T[];
+    descIcon?: string;
+    search?: string;
+    showSearch?: boolean;
+    showSelect?: boolean;
+    showToggle?: boolean;
+    sorting?: SortingState;
+    tableClass?: HTMLAttributes['class'];
+    unsortedIcon?: string;
+  }>(),
+  {
+    ascIcon: 'i-bi-chevron-up',
+    columns: () => [],
+    data: () => [],
+    descIcon: 'i-bi-chevron-down',
+    sorting: () => [],
+    unsortedIcon: 'i-bi-chevron-expand',
+  },
 );
 
 const emit = defineEmits<{
@@ -51,53 +44,53 @@ const styles = tv({
   base: 'w-full overflow-x-auto',
 });
 
-const checkBoxHeader: ColumnDef<any> = {
-  cell: ({row}) => {
+const checkBoxHeader: ColumnDef<T> = {
+  cell: ({ row }) => {
     return h(
-        'div',
-        h(FormCheck, {
-          ariaLabel: 'Select row',
-          modelValue: row.getIsSelected(),
-          name: 'select-row-' + row.id,
-          'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
-          standalone: true,
-        }),
+      'div',
+      h(FormCheck, {
+        ariaLabel: 'Select row',
+        modelValue: row.getIsSelected(),
+        name: 'select-row-' + row.id,
+        'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
+        standalone: true,
+      }),
     );
   },
   enableHiding: false,
   enableSorting: false,
-  header: ({table}) => {
+  header: ({ table }) => {
     return h(
-        'div',
-        h(FormCheck, {
-          ariaLabel: 'Select all',
-          modelValue: table.getIsAllRowsSelected() ? true : table.getIsSomeRowsSelected() ? 'indeterminate' : false,
-          name: 'select-all',
-          'onUpdate:modelValue': (value: boolean) => table.toggleAllPageRowsSelected(!!value),
-          standalone: true,
-        }),
+      'div',
+      h(FormCheck, {
+        ariaLabel: 'Select all',
+        modelValue: table.getIsAllRowsSelected() ? true : table.getIsSomeRowsSelected() ? 'indeterminate' : false,
+        name: 'select-all',
+        'onUpdate:modelValue': (value: boolean) => table.toggleAllPageRowsSelected(!!value),
+        standalone: true,
+      }),
     );
   },
   id: 'checkbox',
   size: 50,
 };
 
-const toggleHeader: ColumnDef<any> = {
-  cell: ({row}) => {
+const toggleHeader: ColumnDef<T> = {
+  cell: ({ row }) => {
     return h(
-        'div',
-        h(FormToggle, {
-          ariaLabel: 'Select row',
-          modelValue: row.getIsSelected(),
-          name: 'select-row-' + row.id,
-          'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
-          standalone: true,
-        }),
+      'div',
+      h(FormToggle, {
+        ariaLabel: 'Select row',
+        modelValue: row.getIsSelected(),
+        name: 'select-row-' + row.id,
+        'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
+        standalone: true,
+      }),
     );
   },
   enableHiding: false,
   enableSorting: false,
-  header: ({table}) => {
+  header: ({ table }) => {
     return '';
   },
   id: 'checkbox',
@@ -171,23 +164,20 @@ onMounted(() => {
 
 <template>
   <div class="space-y-5">
-    <div
-        :class="showSearch ? 'justify-between' : 'justify-end'"
-        class="flex flex-col items-center gap-5 md:flex-row md:items-center"
-    >
+    <div :class="showSearch ? 'justify-between' : 'justify-end'" class="flex flex-col items-center gap-5 md:flex-row md:items-center">
       <FormInput
-          v-if="showSearch"
-          :icon-submit="true"
-          :key-submit="true"
-          :model-value="search"
-          :standalone="true"
-          container-class="pb-0 !mt-0"
-          name="search"
-          placeholder="Suchen"
-          suffix-icon="i-bi-search"
-          wrapper-class="mt-0 min-w-72"
-          @submit="emit('search', $event)"
-          @update:modelValue="emit('search', $event)"
+        v-if="showSearch"
+        :icon-submit="true"
+        :key-submit="true"
+        :model-value="search"
+        :standalone="true"
+        container-class="pb-0 !mt-0"
+        name="search"
+        placeholder="Suchen"
+        suffix-icon="i-bi-search"
+        wrapper-class="mt-0 min-w-72"
+        @submit="emit('search', $event)"
+        @update:modelValue="emit('search', $event)"
       />
 
       <div class="flex items-center gap-2">
@@ -198,44 +188,28 @@ onMounted(() => {
     <div>
       <div :class="styles({ class: props.class })">
         <TableRaw
-            class="text-black"
-            :class="tableClass"
-            :style="{
+          class="text-black"
+          :class="tableClass"
+          :style="{
             width: table.getCenterTotalSize(),
           }"
         >
           <TableHeader class="sticky top-0 bg-zinc-100 z-40">
-            <TableRow
-                v-for="headerGroup in table.getHeaderGroups()"
-                :key="headerGroup.id"
-                class="bg-gradient-to-r from-white to-gradient"
-            >
+            <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id" class="bg-gradient-to-r from-white to-gradient">
               <TableHead
-                  v-for="header in headerGroup.headers"
-                  :key="header.id"
-                  :class="[header.column.getCanSort() && 'cursor-pointer select-none relative']"
-                  :colspan="header.colSpan"
-                  :style="{ width: header.getSize() !== 0 ? `${header.getSize()}px` : 'auto' }"
-                  @click="header.column.getToggleSortingHandler()?.($event)"
+                v-for="header in headerGroup.headers"
+                :key="header.id"
+                :class="[header.column.getCanSort() && 'cursor-pointer select-none relative']"
+                :colspan="header.colSpan"
+                :style="{ width: header.getSize() !== 0 ? `${header.getSize()}px` : 'auto' }"
+                @click="header.column.getToggleSortingHandler()?.($event)"
               >
                 <template v-if="!header.isPlaceholder">
                   <div class="flex items-center gap-3">
-                    <FlexRender :props="header.getContext()" :render="header.column.columnDef.header"/>
-                    <span
-                        v-if="header.column.getCanSort() && header.column.getIsSorted() === 'asc'"
-                        :class="[ascIcon]"
-                        class="h-4 w-4"
-                    ></span>
-                    <span
-                        v-else-if="header.column.getCanSort() && header.column.getIsSorted() === 'desc'"
-                        :class="[descIcon]"
-                        class="h-4 w-4"
-                    ></span>
-                    <span
-                        v-else-if="header.column.getCanSort() && !header.column.getIsSorted()"
-                        :class="[unsortedIcon]"
-                        class="h-4 w-4"
-                    ></span>
+                    <FlexRender :props="header.getContext()" :render="header.column.columnDef.header" />
+                    <span v-if="header.column.getCanSort() && header.column.getIsSorted() === 'asc'" :class="[ascIcon]" class="h-4 w-4"></span>
+                    <span v-else-if="header.column.getCanSort() && header.column.getIsSorted() === 'desc'" :class="[descIcon]" class="h-4 w-4"></span>
+                    <span v-else-if="header.column.getCanSort() && !header.column.getIsSorted()" :class="[unsortedIcon]" class="h-4 w-4"></span>
                   </div>
                 </template>
               </TableHead>
@@ -243,18 +217,14 @@ onMounted(() => {
           </TableHeader>
 
           <TableBody class="overflow-y-auto">
-            <TableRow
-                v-for="row in table.getRowModel().rows"
-                :key="row.id"
-                :data-state="row.getIsSelected() ? 'selected' : ''"
-            >
+            <TableRow v-for="row in table.getRowModel().rows" :key="row.id" :data-state="row.getIsSelected() ? 'selected' : ''">
               <TableCell
-                  v-for="cell in row.getVisibleCells()"
-                  :key="cell.id"
-                  :style="{ width: cell.column.getSize() !== 0 ? `${cell.column.getSize()}px` : 'auto' }"
-                  class="relative"
+                v-for="cell in row.getVisibleCells()"
+                :key="cell.id"
+                :style="{ width: cell.column.getSize() !== 0 ? `${cell.column.getSize()}px` : 'auto' }"
+                class="relative"
               >
-                <FlexRender :props="cell.getContext()" :render="cell.column.columnDef.cell"/>
+                <FlexRender :props="cell.getContext()" :render="cell.column.columnDef.cell" />
               </TableCell>
             </TableRow>
 

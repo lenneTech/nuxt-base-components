@@ -1,14 +1,15 @@
 <script lang="ts" setup>
-import {tv} from 'tailwind-variants';
+import { tv } from 'tailwind-variants';
+import type { HTMLAttributes } from 'vue';
 
 const props = withDefaults(
-    defineProps<{
-      class?: any;
-      colspan?: number;
-    }>(),
-    {
-      colspan: 1,
-    },
+  defineProps<{
+    class?: HTMLAttributes['class'];
+    colspan?: number;
+  }>(),
+  {
+    colspan: 1,
+  },
 );
 
 const styles = tv({
