@@ -7,6 +7,11 @@ import { useAuthentication } from '~/composables/use-authentication';
 
 const { sendResetPasswordMail } = useAuthentication();
 
+useSeoMeta({
+  description: 'Fordern Sie per E-Mail einen Link an, um Ihr Passwort zurückzusetzen.',
+  title: 'Passwort vergessen',
+});
+
 const schema = object({
   email: string().email().lowercase().trim().required(),
 });
@@ -33,7 +38,7 @@ const onSubmit = handleSubmit.withControlled(async (values) => {
 <template>
   <div class="flex min-h-dvh flex-1 flex-col justify-center">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <NuxtImg alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
+      <img alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
       <h2 class="mt-6 text-black text-2xl font-semibold text-center">Passwort zurücksetzen</h2>
     </div>
 

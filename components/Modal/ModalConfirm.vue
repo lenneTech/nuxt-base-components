@@ -4,7 +4,7 @@ import type { ModalContext } from '~/composables/use-modal';
 const props = defineProps<{
   context: ModalContext<{
     cancelText: string;
-    confirmColor?: 'danger' | 'green' | 'lightprimary' | 'primary' | 'secondary' | 'yellow';
+    confirmColor?: 'danger' | 'green' | 'primary' | 'secondary' | 'yellow';
     confirmText: string;
     text: string;
     title: string;

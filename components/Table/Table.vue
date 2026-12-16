@@ -1,8 +1,7 @@
 <script generic="T" lang="ts" setup>
-import type { ColumnDef, SortingState, Table } from '@tanstack/vue-table';
+import type { ColumnDef, RowModel, SortingState, Table } from '@tanstack/vue-table';
 import { FlexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, type RowSelectionState, useVueTable } from '@tanstack/vue-table';
-import { tv } from 'tailwind-variants';
-import type { HTMLAttributes } from 'vue';
+import { type ClassValue, tv } from 'tailwind-variants';
 
 import FormCheck from '~/components/Form/FormCheckbox.vue';
 import FormToggle from '~/components/Form/FormToggle.vue';
@@ -12,7 +11,7 @@ defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     ascIcon?: string;
-    class?: HTMLAttributes['class'];
+    class?: ClassValue;
     columns?: ColumnDef<T>[];
     data?: T[];
     descIcon?: string;
@@ -21,7 +20,7 @@ const props = withDefaults(
     showSelect?: boolean;
     showToggle?: boolean;
     sorting?: SortingState;
-    tableClass?: HTMLAttributes['class'];
+    tableClass?: ClassValue;
     unsortedIcon?: string;
   }>(),
   {
@@ -36,7 +35,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   ready: [table: Table<T>];
-  rowSelection: [selection: RowSelectionState];
+  rowSelection: [selection: RowModel<T>];
   search: [search: string];
 }>();
 
@@ -52,7 +51,7 @@ const checkBoxHeader: ColumnDef<T> = {
         ariaLabel: 'Select row',
         modelValue: row.getIsSelected(),
         name: 'select-row-' + row.id,
-        'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
+        'onUpdate:modelValue': (value: unknown) => row.toggleSelected(!!value),
         standalone: true,
       }),
     );
@@ -83,7 +82,7 @@ const toggleHeader: ColumnDef<T> = {
         ariaLabel: 'Select row',
         modelValue: row.getIsSelected(),
         name: 'select-row-' + row.id,
-        'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
+        'onUpdate:modelValue': (value: unknown) => row.toggleSelected(!!value),
         standalone: true,
       }),
     );

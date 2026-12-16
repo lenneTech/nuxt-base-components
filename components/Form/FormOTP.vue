@@ -8,11 +8,12 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  submit: () => void;
+  submit: [];
 }>();
 
-const data = ref([]);
-const firstInputEl = ref(null);
+const data = ref<string[]>([]);
+// `ref="firstInputEl"` sits inside a v-for, so Vue fills it with every input in order.
+const firstInputEl = ref<HTMLInputElement[]>([]);
 
 const { meta, setValue, value } = useField(() => props.name);
 
@@ -32,17 +33,22 @@ watch(
   { deep: true },
 );
 
-const handleOtpInput = (e) => {
-  if (e.data && e.target.nextElementSibling) {
-    e.target.nextElementSibling.focus();
-  } else if ((e.data === null || e.data === undefined) && e.target.previousElementSibling) {
-    e.target.previousElementSibling.focus();
+// Bound to the wrapping div: the input event bubbles up from one of the inputs.
+const handleOtpInput = (e: Event) => {
+  const { data: typed } = e as InputEvent;
+  const target = e.target as HTMLInputElement;
+  const next = target.nextElementSibling as HTMLElement | null;
+  const previous = target.previousElementSibling as HTMLElement | null;
+  if (typed && next) {
+    next.focus();
+  } else if ((typed === null || typed === undefined) && previous) {
+    previous.focus();
   }
 };
 
-const handlePaste = (e) => {
-  const pasteData = e.clipboardData.getData('text');
-  let nextEl = firstInputEl.value[0].nextElementSibling;
+const handlePaste = (e: ClipboardEvent) => {
+  const pasteData = e.clipboardData?.getData('text') ?? '';
+  let nextEl = firstInputEl.value[0]?.nextElementSibling;
 
   for (let i = 1; i < pasteData.length; i++) {
     if (i >= props.fields) {
@@ -50,7 +56,7 @@ const handlePaste = (e) => {
     }
 
     if (nextEl) {
-      data.value[i] = pasteData[i];
+      data.value[i] = pasteData.charAt(i);
       nextEl = nextEl.nextElementSibling;
     }
   }

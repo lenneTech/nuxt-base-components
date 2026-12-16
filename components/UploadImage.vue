@@ -84,14 +84,15 @@ async function handleInput(e: Event | null) {
   }
 }
 
-async function getPreviewUrl(src: File | string) {
+// A file object from the API carries its id; a picked or cropped image is a File.
+async function getPreviewUrl(src: File | string | { id: string }) {
   if (!src) {
     blob.value = '';
     return;
   }
 
   const validHexChars = /^[0-9a-fA-F]{24}$/;
-  if (typeof src === 'object' && validHexChars.test(src?.id)) {
+  if (typeof src === 'object' && 'id' in src && validHexChars.test(src.id)) {
     blob.value = config.public.apiUrl + '/files/' + src.id;
   } else if (typeof src === 'string' && validHexChars.test(src)) {
     blob.value = config.public.apiUrl + '/files/' + src;

@@ -6,7 +6,16 @@ import { useAuthentication } from '~/composables/use-authentication';
 
 const { checkToken, resetPassword } = useAuthentication();
 const route = useRoute();
-const token = ref<null | string>(route.params.token ?? null);
+// The token is a route segment once the page sits at e.g. pages/password-set/[token].vue; typed pages
+// know no such param at the path the CLI copies to (pages/password-set.vue), hence the widened read.
+const routeParams: Record<string, string | string[] | undefined> = route.params;
+const tokenParam = routeParams.token;
+const token = ref<null | string>(typeof tokenParam === 'string' ? tokenParam : null);
+
+useSeoMeta({
+  description: 'Legen Sie ein neues Passwort für Ihr Konto fest.',
+  title: 'Neues Passwort festlegen',
+});
 
 const schema = object({
   password: string().min(6).required(),
@@ -39,7 +48,7 @@ const onSubmit = handleSubmit.withControlled(async (values) => {
 <template>
   <div class="flex min-h-dvh flex-1 flex-col justify-center">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <NuxtImg alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
+      <img alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
       <h2 class="mt-6 text-black text-2xl font-semibold text-center">Neues Passwort vergeben</h2>
     </div>
 

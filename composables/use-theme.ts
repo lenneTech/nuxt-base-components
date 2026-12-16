@@ -38,7 +38,7 @@ export function useTheme() {
     return cssVars;
   }
 
-  function hexToRgb(hex: string) {
+  function hexToRgb(hex: string): [number, number, number] {
     // Remove the leading hash if it's there
     hex = hex.replace(/^#/, '');
 
@@ -52,11 +52,11 @@ export function useTheme() {
   }
 
   function luminance(r: number, g: number, b: number) {
-    const a = [r, g, b].map(function (v) {
+    const linear = (v: number) => {
       v /= 255;
       return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    });
-    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    };
+    return linear(r) * 0.2126 + linear(g) * 0.7152 + linear(b) * 0.0722;
   }
 
   function setBlack(hexColor: string) {
@@ -70,9 +70,10 @@ export function useTheme() {
   function hexToHSL(hex: string): HSL {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex) || [];
     try {
-      let r = parseInt(result[1], 16);
-      let g = parseInt(result[2], 16);
-      let b = parseInt(result[3], 16);
+      // No match leaves the groups undefined; parseInt('') is NaN, as parseInt(undefined) was.
+      let r = parseInt(result[1] ?? '', 16);
+      let g = parseInt(result[2] ?? '', 16);
+      let b = parseInt(result[3] ?? '', 16);
       r /= 255;
       g /= 255;
       b /= 255;
@@ -151,8 +152,10 @@ export function useTheme() {
 
     // if preserving color, inject original color
     if (preserve) {
-      const [closestShade] = Object.keys(lightnessDelta).sort((a, b) => lightnessDelta[a] - lightnessDelta[b]);
-      obj[closestShade] = hex;
+      const [closestShade] = Object.keys(lightnessDelta).sort((a, b) => (lightnessDelta[a] ?? 0) - (lightnessDelta[b] ?? 0));
+      if (closestShade !== undefined) {
+        obj[closestShade] = hex;
+      }
     }
 
     return obj;

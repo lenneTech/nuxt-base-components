@@ -1,5 +1,5 @@
-<script generic="T" lang="ts" setup>
-import type { ColumnDef, RowSelectionState, SortingState, Table } from '@tanstack/vue-table';
+<script generic="T extends { id: string }" lang="ts" setup>
+import type { ColumnDef, RowModel, RowSelectionState, SortingState, Table } from '@tanstack/vue-table';
 import { FlexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useVueTable } from '@tanstack/vue-table';
 import { tv } from 'tailwind-variants';
 
@@ -36,7 +36,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   end: [value: unknown[]];
   ready: [table: Table<T>];
-  rowSelection: [selection: RowSelectionState];
+  rowSelection: [selection: RowModel<T>];
   search: [search: string];
 }>();
 
@@ -67,7 +67,7 @@ const toggleHeader: ColumnDef<T> = {
         ariaLabel: 'Select row',
         modelValue: row.getIsSelected(),
         name: 'select-row-' + row.id,
-        'onUpdate:modelValue': (value) => row.toggleSelected(!!value),
+        'onUpdate:modelValue': (value: unknown) => row.toggleSelected(!!value),
         standalone: true,
       }),
     );
@@ -110,7 +110,7 @@ const table = useVueTable({
   getFilteredRowModel: getFilteredRowModel(),
   getPaginationRowModel: getPaginationRowModel(),
   getRowId: (row) => {
-    return row?.id;
+    return row.id;
   },
   getSortedRowModel: getSortedRowModel(),
   initialState: {

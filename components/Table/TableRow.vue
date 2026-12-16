@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import { tv } from 'tailwind-variants';
-import type { HTMLAttributes } from 'vue';
+import { type ClassValue, tv } from 'tailwind-variants';
 
 const props = defineProps<{
-  class?: HTMLAttributes['class'];
+  class?: ClassValue;
 }>();
 
 const styles = tv({

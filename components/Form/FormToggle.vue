@@ -47,7 +47,7 @@ function handleInput(value: boolean) {
         >{{ label }}{{ meta.required ? '*' : '' }}
       </label>
     </div>
-    <Tooltip v-if="info || infoDisabled" :text="disabled ? infoDisabled : info"><span class="i-bi-info-circle flex items-center"></span></Tooltip>
+    <Tooltip v-if="info || infoDisabled" :text="(disabled ? infoDisabled : info) ?? ''"><span class="i-bi-info-circle flex items-center"></span></Tooltip>
     <ErrorMessage v-if="meta.validated" :name="name" class="absolute -bottom-2.5 text-xs font-light text-red-600" />
   </div>
 </template>

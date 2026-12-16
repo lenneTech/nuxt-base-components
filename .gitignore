@@ -22,3 +22,7 @@ logs
 .env
 .env.*
 !.env.example
+# Review agents' notes stay off this public repository; the lt-memory plugin links them in from the
+# private claude-memory repository. No trailing slash: the link is a symlink, which git treats as a
+# file, and `agent-memory/` would miss it.
+**/.claude/agent-memory

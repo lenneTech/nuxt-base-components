@@ -11,6 +11,11 @@ const props = defineProps<{
 
 const { signIn, signInViaApple, signInViaGoogle } = useAuthentication();
 
+useSeoMeta({
+  description: 'Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.',
+  title: 'Anmelden',
+});
+
 const schema = object({
   email: string().email().lowercase().trim().required(),
   password: string().min(6).required(),
@@ -37,7 +42,7 @@ const onSubmit = handleSubmit.withControlled(async (values) => {
 <template>
   <div class="flex min-h-dvh flex-1 flex-col justify-center">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <NuxtImg alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
+      <img alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
       <h2 class="mt-6 text-black text-2xl font-semibold text-center">Login</h2>
     </div>
 
@@ -47,7 +52,7 @@ const onSubmit = handleSubmit.withControlled(async (values) => {
         <div class="mt-6">
           <FormPassword autocomplete="current-password" class="text-sm font-semibold" label="Passwort" name="password" tabindex="2">
             <template #suffix>
-              <NuxtLink class="text-sm font-light hover:underline" no-prefetch tabindex="-1" to="/auth/password-reset"> Passwort vergessen? </NuxtLink>
+              <NuxtLink class="text-sm font-light hover:underline" no-prefetch to="/auth/password-reset"> Passwort vergessen? </NuxtLink>
             </template>
           </FormPassword>
         </div>

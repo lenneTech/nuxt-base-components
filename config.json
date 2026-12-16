@@ -2,18 +2,21 @@
   "config": {
     "Table": {
       "npm": [
-        "@vueuse/core",
-        "@tanstack/vue-table",
-        "tailwind-variants"
+        "@tanstack/vue-table@8",
+        "tailwind-variants@3"
       ],
       "components": [
         "Form/FormCheckbox",
-        "Form/FormToggle"
+        "Form/FormInput",
+        "Form/FormToggle",
+        "ThreeDotMenu"
       ]
     },
     "TableDraggable": {
       "npm": [
-        "vuedraggable@4"
+        "vuedraggable@4",
+        "@tanstack/vue-table@8",
+        "tailwind-variants@3"
       ],
       "components": [
         "Table/*"
@@ -21,38 +24,50 @@
     },
     "Accordion": {
       "npm": [
-        "@vueuse/core"
+        "@vueuse/core@14"
       ]
     },
     "Button": {
       "npm": [
-        "tailwind-merge"
+        "tailwind-merge@3"
       ]
     },
     "MenuContainer": {
       "npm": [
-        "tailwind-merge"
+        "@vueuse/core@14"
       ],
       "composables": [
         "use-context-menu"
       ]
     },
+    "ThreeDotMenu": {
+      "npm": [
+        "@vueuse/core@14"
+      ]
+    },
     "Form": {
       "npm": [
-        "vee-validate"
+        "vee-validate@4"
+      ],
+      "components": [
+        "Button",
+        "Tooltip"
       ]
     },
     "Modal": {
       "npm": [
-        "tailwind-merge"
+        "tailwind-merge@3"
       ],
       "composables": [
         "use-modal"
+      ],
+      "components": [
+        "Button"
       ]
     },
     "Spinner": {
       "npm": [
-        "tailwind-merge"
+        "tailwind-merge@3"
       ]
     },
     "Notification": {
@@ -65,7 +80,7 @@
         "use-theme"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4"
       ]
     },
     "UploadImage": {
@@ -73,21 +88,25 @@
         "CroppingModal"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4"
       ]
     },
     "WYSIWYG": {
       "npm": [
-        "vee-validate",
-        "@vueup/vue-quill"
+        "vee-validate@4",
+        "@vueup/vue-quill@1"
       ]
     },
     "CroppingModal": {
       "npm": [
-        "vue-advanced-cropper"
+        "vue-advanced-cropper@2"
       ],
       "composables": [
         "use-modal"
+      ],
+      "components": [
+        "Button",
+        "Modal/Modal"
       ]
     },
     "BlockLogin": {
@@ -102,7 +121,9 @@
         "use-authentication"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4",
+        "yup@1",
+        "@vee-validate/yup@4"
       ]
     },
     "BlockRegister": {
@@ -117,7 +138,9 @@
         "use-authentication"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4",
+        "yup@1",
+        "@vee-validate/yup@4"
       ]
     },
     "BlockPasswordReset": {
@@ -129,7 +152,9 @@
         "use-authentication"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4",
+        "yup@1",
+        "@vee-validate/yup@4"
       ]
     },
     "BlockPasswordSet": {
@@ -141,7 +166,9 @@
         "use-authentication"
       ],
       "npm": [
-        "vee-validate"
+        "vee-validate@4",
+        "yup@1",
+        "@vee-validate/yup@4"
       ]
     }
   }

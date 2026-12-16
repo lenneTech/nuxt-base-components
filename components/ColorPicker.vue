@@ -13,7 +13,7 @@ const input = ref<HTMLElement>();
 const iconColor = ref();
 const palette = ref<Color>({});
 
-const { setValue, value } = useField(() => props.name, undefined, {});
+const { setValue, value } = useField<string>(() => props.name, undefined, {});
 
 if (!value.value) {
   value.value = '#000000';

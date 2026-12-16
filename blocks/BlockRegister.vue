@@ -11,6 +11,11 @@ const props = defineProps<{
 
 const { signUp, signUpViaApple, signUpViaGoogle } = useAuthentication();
 
+useSeoMeta({
+  description: 'Legen Sie mit Ihrer E-Mail-Adresse ein neues Konto an.',
+  title: 'Registrieren',
+});
+
 const schema = object({
   email: string().email().lowercase().trim().required(),
   password: string().min(6).required(),
@@ -40,7 +45,7 @@ const onSubmit = handleSubmit.withControlled(async (values) => {
 <template>
   <div class="flex min-h-dvh flex-1 flex-col justify-center">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <NuxtImg alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
+      <img alt="Logo" class="mx-auto w-auto" src="https://placehold.co/100x20/png" />
       <h2 class="mt-6 text-black text-2xl font-semibold text-center">Registrieren</h2>
     </div>
 

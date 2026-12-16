@@ -56,7 +56,7 @@ function changeType() {
         />
         <button
           class="absolute right-2 bottom-1/2 transform translate-y-1/2 text-primary flex items-center hover:text-primary-700"
-          tabindex="-1"
+          :aria-label="type === 'password' ? 'Passwort anzeigen' : 'Passwort verbergen'"
           type="button"
           @click="changeType()"
         >
