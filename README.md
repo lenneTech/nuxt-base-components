@@ -1,75 +1,37 @@
-# Nuxt 3 Minimal Starter
+# nuxt-base-components
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A collection of Vue components and composables for Nuxt projects. It is not a package: the
+[lt CLI](https://github.com/lenneTech/cli) copies single files from the `main` branch into a project, where they can be
+changed freely.
 
-## Setup
+## Usage
 
-Make sure to install the dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+In the app folder of a Nuxt project, for example one created from
+[nuxt-base-starter](https://github.com/lenneTech/nuxt-base-starter):
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+lt components add          # choose from a list
+lt components add Button   # add one component by name
 ```
 
-## Production
+The CLI also installs the npm packages and copies the further components and composables that `config.json` names for the
+chosen entry.
 
-Build the application for production:
+## Structure
 
-```bash
-# npm
-npm run build
+| Path | Content |
+|---|---|
+| `components/` | components that `lt components add` offers |
+| `composables/` | composables that components need |
+| `blocks/` | larger building blocks made of several components |
+| `config.json` | per entry: npm packages, components and composables it needs |
+| `dev-components/` | transition components that some components use |
+| `assets/`, `public/`, `tailwind.config.js` | styles, colours and spacing the components were designed with |
 
-# pnpm
-pnpm run build
+## Development
 
-# yarn
-yarn build
+The CLI reads `main` without a version, so every merge is live at once.
 
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+This repository contains no app of its own. To test a change, copy the changed files into a project created from
+nuxt-base-starter and run `lint`, `format:check` and `typecheck` there. Give new npm packages in `config.json` a major
+version (`@vueuse/core@14`).
