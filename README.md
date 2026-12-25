@@ -23,10 +23,13 @@ chosen entry.
 |---|---|
 | `components/` | components that `lt components add` offers |
 | `composables/` | composables that components need |
-| `blocks/` | larger building blocks made of several components |
 | `config.json` | per entry: npm packages, components and composables it needs |
 | `dev-components/` | transition components that some components use |
 | `assets/`, `public/`, `tailwind.config.js` | styles, colours and spacing the components were designed with |
+
+Pages for sign-in, registration and password reset live in
+[nuxt-base-starter](https://github.com/lenneTech/nuxt-base-starter) under `app/pages/auth/`, their logic in
+[nuxt-extensions](https://github.com/lenneTech/nuxt-extensions) (`useLtAuth`).
 
 ## Development
 

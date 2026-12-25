@@ -4,7 +4,6 @@ const {iconsPlugin, getIconCollections} = require('@egoist/tailwindcss-icons');
 module.exports = {
     content: [
         './components/**/*.{vue,js,ts}',
-        './blocks/**/*.{vue,js,ts}',
         './app.vue',
     ],
     theme: {
